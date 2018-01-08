@@ -1,25 +1,25 @@
 # A PSO (Particle Swarm Optimization) inspired automatic caterpillar chain based on Kilobots
 
-Form a chain of kilobots that move automatically like a caterpillar.
+Form a chain of Kilobots that move automatically like a caterpillar.
 
 [![PSO-Caterpillar-Kilobot Demo Video]](https://www.youtube.com/watch?v=n_EGaZvJwH)
 
 ## Form a chain.
 
-To let a swarm of kilobts resemble a capterpillar to move in one direction automatically, each kilobot needs to identify its forerunner or leader and its follower. That is to say, each kilobot must have the sense of direction. On the other hand, a real caterpillar always moves its tail first, and then its front part. In this sense, the tail is like a motivator which motivate the caterpillar's movement. In another word, the front part of a caterpillar is motivated by its rear part. So, in the following and the codes, we call a kilobot's follower "**motivator**", and its leader or forerunner "**motivated**".
+To let a swarm of kilobts resemble a capterpillar to move in one direction automatically, each Kilobot needs to identify its forerunner or leader and its follower. That is to say, each Kilobot must have the sense of direction. On the other hand, a real caterpillar always moves its tail first, and then its front part. In this sense, the tail is like a motivator which motivate the caterpillar's movement. In another word, the front part of a caterpillar is motivated by its rear part. So, in the following and the codes, we call a Kilobot's follower "**motivator**", and its leader or forerunner "**motivated**".
 
 ### Mechanism
 
-Set one specific kilobot whose "kilo_uid" to be 0 through the Kilobots Toolkit "kilogui". Put it in the position at the farmost tail of the kilobots caterpillar. We can call this specific kilobot the "SEED".
+Set one specific Kilobot whose "kilo_uid" to be 0 through the Kilobots Toolkit "kilogui". Put it at the faremost tail of the Kilobots caterpillar. We can call this specific Kilobot the "SEED".
 
-Let the gradient of SEED to be 0. Then the gradient of the nearest kilobot to SEED is 1. And the gradient of the second nearest kilobot to SEED is 1, until the foremost kilobot of the caterpillar chain whose gradient is the maxest one. In this way, a kilobot can identify its motivator and motivated. 
+Let the gradient of SEED to be 0. Then the gradient of the nearest Kilobot to SEED is 1. And the gradient of the second nearest Kilobot to SEED is 1, until the foremost Kilobot of the caterpillar chain whose gradient is the maxest one. In this way, a Kilobot can identify its motivator and motivated. 
 
-In the codes, once the SEED is put at the tail end the line, the gradient order can be formed automatically and can recover itself with kilobots member added, deleted or position changed.
+In the codes, once the SEED is put at the tail end the line, the gradient order can be formed automatically and can recover itself with Kilobots member added, deleted or position changed.
 
 
 ## A PSO (Particle Swarm Optimization) [1, 2] inspired caterpillar chain.
 
-Each kilobot in the caterpillar chain can been seen as a particle in PSO, X = [x_1, x_2, ..., x_n] where x_i is the position of the i-th kilobot. In PSO, the particles are manipulated according to the following equations [2]:
+Each Kilobot in the caterpillar chain can been seen as a particle in PSO, X = [x_1, x_2, ..., x_n] where x_i is the position of the i-th Kilobot. In PSO, the particles are manipulated according to the following equations [2]:
 ``` 
 v_i = w * v_i + c_1 * rand() * (p_i - x_i) + c_2 * Rand() *  (p_g - x_i)  (1)
 
@@ -27,7 +27,7 @@ x_i = x_i + v_i (2)
 ```
 where *v_i* is the changing rate of the i-th particle, i.e. its velocity,  *p_i* is the best previous position (the position giving the best fitness value) of the i-th particle, *p_g* is the best position of all the particles in the population X, c_1 and c_2 are two constant, rand() and Rand() two random functions that generate random numbers, and *w* is the inertia weight which is used to balance the local and global searching in the Particle Swarm Optimization (PSO).
 
-However, in this kilobot based automatic caterpillar project, there is no the shared global best position information *p_g* among kilobots. Thus, in the first equation (1) *w* = 1 and the third part is eliminated as this: 
+However, in this Kilobot based automatic caterpillar project, there is no the shared global best position information *p_g* among Kilobots. Thus, in the first equation (1) *w* = 1 and the third part is eliminated as this: 
 
 ``` 
 v_i = v_i + c_1 * rand() * (p_i - x_i)  (1)
@@ -35,13 +35,13 @@ v_i = v_i + c_1 * rand() * (p_i - x_i)  (1)
 x_i = x_i + v_i (2)
 ```
 
-In particular, in the kilobots caterpillar chain, *x_i* represents the position of the *i*-th kilobot, *v_i* represents the specific motion of the *i*-th kilobot, and *p_i* is the best previous position of the *i*-th kilobot. Thus, 
+In particular, in the Kilobots caterpillar chain, *x_i* represents the position of the *i*-th Kilobot, *v_i* represents the specific motion of the *i*-th Kilobot, and *p_i* is the best previous position of the *i*-th Kilobot. Thus, 
 
-* The first part of equation (1) means that the next motion of the *i*-th kilobot is based on its current motion; 
-* The second part of equation (1) means that the next motion of the *i*-th kilobot is affected by the difference between its current position and its previous best position.
-* The equation (2) means that the next position of the *i*-th kilobot is determined by its current position and its next motion.
+* The first part of equation (1) means that the next motion of the *i*-th Kilobot is based on its current motion; 
+* The second part of equation (1) means that the next motion of the *i*-th Kilobot is affected by the difference between its current position and its previous best position.
+* The equation (2) means that the next position of the *i*-th Kilobot is determined by its current position and its next motion.
 
-Specifically, to a kilobot, 
+Specifically, to a Kilobot, 
 
 * The motion *v_i* can be encoded as a set {LEFT, FORWARD, RIGHT};
 * The position *x_i* can be encoded as a vector [*distance_to_motivated*, *distance_line*], where *distance_line = distance_to_motivated + distance_to_motivator*. So, the previous best position *p_i* can be represented as [*distance_to_motivated_best*, *distance_line_best*]. 
@@ -54,10 +54,10 @@ v_i = f_1(v_i, f_diff(p_i - x_i))  (1)
 x_i = f_2(x_i, v_i) (2)
 ```
 
-The above equations means that the next motion of the *i*-th kilobot is determined by its current motion and the difference between its current position and its previous best position where the difference function is defined by f_diff, while the next position of the *i*-th kilobot is determined by its current position and its next motion. Further, the functions f_1, f_diff and f_2 is defined based on the following 6 * 6 decision-making matrix.
+The above equations means that the next motion of the *i*-th Kilobot is determined by its current motion and the difference between its current position and its previous best position where the difference function is defined by f_diff, while the next position of the *i*-th Kilobot is determined by its current position and its next motion. Further, the functions f_1, f_diff and f_2 is defined based on the following 6 * 6 decision-making matrix.
 
 ### Note:
-The position *x_i* is encoded as a vector [*distance_to_motivated*, *distance_line*]. This is because in practice, we find that the hardest thing for the kilobot caterpillar to move automatically is to keep each kilobot follow its motivated and do not get lost. Meanwhile, if only the motivated exists in each kilobot's eye, it may happen that the middle kilobot get in front of or to the side of its motivated and get too far away from its motivator since a kilobot has no sense of direction. In this way, the caterpillar chain can be easily damaged. Therefore, each kilobot has to consider the existence of both its motivated and motivator in the same time. That is to say, each kilobot has two dependent objectives: 
+The position *x_i* is encoded as a vector [*distance_to_motivated*, *distance_line*]. This is because in practice, we find that the hardest thing for the Kilobot caterpillar to move automatically is to keep each Kilobot follow its motivated and do not get lost. Meanwhile, if only the motivated exists in each Kilobot's eye, it may happen that the middle Kilobot get in front of or to the side of its motivated and get too far away from its motivator since a Kilobot has no sense of direction. In this way, the caterpillar chain can be easily damaged. Therefore, each Kilobot has to consider the existence of both its motivated and motivator in the same time. That is to say, each Kilobot has two dependent objectives: 
 1. Getting closer to the motivated (represented as distance_to_motivated); 
 2. Keep in the line formed by its motivated and motivator (represented as distance_line). 
 
@@ -65,7 +65,7 @@ The position *x_i* is encoded as a vector [*distance_to_motivated*, *distance_li
 
 ## 6 * 6 decision-making matrix:
 
-The motion of one specific kilobot is determined by its current state to its motivator and motivated.
+The motion of one specific Kilobot is determined by its current state to its motivator and motivated.
 
 1. The first logic is represented as "logic_1", which has three values:
 * **NEARER** (distance_to_motivated < distance_to_motivated_best)
@@ -84,7 +84,7 @@ The motion of one specific kilobot is determined by its current state to its mot
 * **FARER_INLINE** (FARER && INLINE)
 * **FARER_OUTLINE** (FARER && OUTLINE)
 
-Further, the difference between the best position *p_i* and the current position *x_i* of the *i*-th kilobot is defined as the transfer logic between the last_logic to the current_logic.
+Further, the difference between the best position *p_i* and the current position *x_i* of the *i*-th Kilobot is defined as the transfer logic between the last_logic to the current_logic.
 Thus, we can obtain the decision-making matrix as a 6 * 6 matrix.
 
 * The diagonal elements are "remain".     
@@ -295,5 +295,4 @@ In the end, the above matrix is the final 6 * 6 decision-making matrix.
 
 ## Acknowledgements
 
-Thanks to the tutorial labs for the Kilobot platform at https://www.kilobotics.com/labs and the whole codes except the main source file "caterpillarAuto.c" are provided by https://github.com/SSR-Harvard/kilobotics-labs.
-
+Thanks to the tutorial labs for the Kilobot platform at https://www.Kilobotics.com/labs and the whole codes except the main source file "caterpillarAuto.c" are provided by https://github.com/SSR-Harvard/Kilobotics-labs.
