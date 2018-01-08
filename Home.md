@@ -1,4 +1,4 @@
-# A PSO (Particle Swarm Optimization) [1, 2] inspired automatic caterpillar chain based on Kilobots
+# A PSO (Particle Swarm Optimization) inspired automatic caterpillar chain based on Kilobots
 
 Form a chain of kilobots that move automatically like a caterpillar.
 
