@@ -27,7 +27,7 @@ x_i = x_i + v_i (2)
 ```
 where *v_i* is the changing rate of the *i*-th particle's position, i.e. its velocity,  *p_i* is the best previous position (the position giving the best fitness value) of the *i*-th particle, *p_g* is the best position of all the particles in the population X, c_1 and c_2 are two constants, rand() and Rand() are two random functions that generate random numbers, and *w* is the inertia weight which is used to balance the local and global searching in the Particle Swarm Optimization (PSO).
 
-However, in this Kilobot based automatic caterpillar project, there is no the shared global best position information *p_g* among Kilobots. Thus, in the first equation (1) *w* = 1 and the third part is eliminated as this: 
+However, in this Kilobot based automatic caterpillar project, there is not the shared global best position information *p_g* among Kilobots. Thus, in the first equation (1) *w* = 1 and the third part is eliminated as this: 
 
 ``` 
 v_i = v_i + c_1 * rand() * (p_i - x_i)  (1)
