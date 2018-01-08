@@ -1,8 +1,11 @@
 # A PSO (Particle Swarm Optimization) inspired automatic caterpillar chain based on Kilobots
 
-Form a chain of Kilobots that move automatically like a caterpillar.
+kilobots_caterpillarAuto is a PSO (Particle Swarm Optimization) inspired automatic caterpillar chain based on Kilobots. The final result is that a chain of Kilobots move automatically like a caterpillar.
 
 [![PSO-Caterpillar-Kilobot Demo Video]](https://www.youtube.com/watch?v=n_EGaZvJwH)
+
+This work is done by the OPAL Laboratory, SUSTech, China. And a wiki is accessible for this project.
+
 
 ## Form a chain.
 
