@@ -12,7 +12,7 @@ To let a swarm of kilobts resemble a capterpillar to move in one direction autom
 
 Set one specific Kilobot whose "kilo_uid" to be 0 through the Kilobots Toolkit "kilogui". Put it at the faremost tail of the Kilobots caterpillar. We can call this specific Kilobot the "SEED".
 
-Let the gradient of SEED to be 0. Then the gradient of the nearest Kilobot to SEED is 1. And the gradient of the second nearest Kilobot to SEED is 1, until the foremost Kilobot of the caterpillar chain whose gradient is the maxest one. In this way, a Kilobot can identify its motivator and motivated. 
+Let the gradient of SEED to be 0. Then the gradient of the nearest Kilobot to SEED is 1. And the gradient of the second nearest Kilobot to SEED is 1, until the foremost Kilobot of the caterpillar chain whose gradient is the maxest one, say n. In this way, a Kilobot can identify its motivator and motivated. 
 
 In the codes, once the SEED is put at the tail end the line, the gradient order can be formed automatically and can recover itself with Kilobots member added, deleted or position changed.
 
