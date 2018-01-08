@@ -19,7 +19,7 @@ In the codes, once the SEED is put at the tail end of the line, the gradient ord
 
 ## A PSO (Particle Swarm Optimization) [1, 2] inspired caterpillar chain.
 
-Each Kilobot in the caterpillar chain can been seen as a particle in PSO, X = [x_1, x_2, ..., x_n] where x_i is the position of the i-th Kilobot. In PSO, the particles are manipulated according to the following equations [2]:
+Each Kilobot in the caterpillar chain can been seen as a particle in PSO, X = [*x_1*, *x_2*, ..., *x_n*] where *x_i* is the position of the *i*-th Kilobot. In PSO, the particles are manipulated according to the following equations [2]:
 ``` 
 v_i = w * v_i + c_1 * rand() * (p_i - x_i) + c_2 * Rand() *  (p_g - x_i)  (1)
 
