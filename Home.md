@@ -2,8 +2,7 @@
 
 Form a chain of kilobots that move automatically like a caterpillar.
 
-[![Kilobot Automatic Caterpillar Demo Video]]
-(https://www.youtube.com/watch?v=n_EGaZvJwHY)
+([PSO-Caterpillar-Kilobot Demo Video](https://www.youtube.com/watch?v=n_EGaZvJwHY))
 
 ## Form a chain.
 
